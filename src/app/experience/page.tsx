@@ -743,7 +743,14 @@ function TimelineGallery({ images, id, title, externalLink, logo }: { images: st
                                     src={item.src}
                                     alt={`experience gallery ${item.index}`}
                                     fill
-                                    className="object-cover transition-transform duration-500 group-hover:scale-110"
+                                    className={cn(
+                                        "transition-transform duration-500",
+                                        item.src.includes('/certificates/') ||
+                                        item.src.includes('flyrank-front-end-ai-intern') ||
+                                        item.src.includes('ieee-cis-team')
+                                            ? "bg-white object-contain p-1 group-hover:scale-[1.02]"
+                                            : "object-cover group-hover:scale-110"
+                                    )}
                                     unoptimized
                                     loading="lazy"
                                     onError={() => handleImageError(item.index)}

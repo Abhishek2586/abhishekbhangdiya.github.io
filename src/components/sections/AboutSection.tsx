@@ -36,7 +36,7 @@ const showcaseMembers = [
         role: exp.position,
         description: exp.description,
         period: "July 2026 - Present",
-        image: "/about/abhishek-bhangdiya.png",
+        image: exp.galleryImages?.[0],
         social: exp.externalLink ? { website: Array.isArray(exp.externalLink) ? exp.externalLink[0] : exp.externalLink } : undefined
     })),
     ...portfolioData.experiences.filter(exp => exp.id === 'prof-3').map(exp => ({
@@ -45,7 +45,7 @@ const showcaseMembers = [
         role: exp.position,
         description: exp.description,
         period: "February 2026 - April 2026",
-        image: "/about/abhishek-bhangdiya.png",
+        image: exp.galleryImages?.[0],
         social: exp.externalLink ? { website: Array.isArray(exp.externalLink) ? exp.externalLink[0] : exp.externalLink } : undefined
     })),
     ...portfolioData.experiences.filter(exp => exp.id === 'prof-6').map(exp => ({
@@ -54,7 +54,7 @@ const showcaseMembers = [
         role: exp.position,
         description: exp.description,
         period: "October 2024 - November 2024",
-        image: "/about/abhishek-bhangdiya.png",
+        image: exp.galleryImages?.[0],
         social: exp.externalLink ? { website: Array.isArray(exp.externalLink) ? exp.externalLink[0] : exp.externalLink } : undefined
     })),
     ...portfolioData.experiences.filter(exp => exp.id === 'lead-2').map(exp => ({
@@ -63,7 +63,7 @@ const showcaseMembers = [
         role: exp.position,
         description: exp.description,
         period: "September 2025 - June 2026",
-        image: "/about/abhishek-bhangdiya.png",
+        image: exp.galleryImages?.[0],
         social: exp.externalLink ? { website: Array.isArray(exp.externalLink) ? exp.externalLink[0] : exp.externalLink } : undefined
     })),
     ...portfolioData.experiences.filter(exp => exp.id === 'prof-8').map(exp => ({
@@ -72,7 +72,7 @@ const showcaseMembers = [
         role: exp.position,
         description: exp.description,
         period: "2024 - Present",
-        image: "/about/abhishek-bhangdiya.png",
+        image: undefined as string | undefined,
         social: exp.externalLink ? { website: Array.isArray(exp.externalLink) ? exp.externalLink[0] : exp.externalLink } : undefined
     })),
     // 6. View more
@@ -86,8 +86,8 @@ const showcaseMembers = [
 ];
 
 const GALLERY_IMAGES = [
-    "/about/abhishek-bhangdiya.png",
-    "/about/abhishek-bhangdiya.png"
+    "/gallery/aiboomi-startup-weekend.jpeg",
+    "/experience/iit-bombay-indigo-squad.jpg"
 ];
 
 const AboutLeadInImageStack = () => {
@@ -646,20 +646,22 @@ export default function AboutSection() {
                                                 </p>
                                             )}
 
-                                            <div className="w-full mt-4 rounded-xl border border-neutral-200 dark:border-neutral-800 overflow-hidden relative group/card h-32">
-                                                <img
-                                                    src={member.image}
-                                                    alt={member.name}
-                                                    className="w-full h-full object-cover opacity-90 group-hover/card:opacity-100 transition-opacity duration-500 group-hover/card:scale-105"
-                                                />
-                                                {member.social?.website && (
-                                                    <div className="absolute inset-0 bg-black/50 opacity-0 group-hover/card:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
-                                                        <Link href={member.social.website} target="_blank" className="px-5 py-2.5 bg-white text-black text-xs font-bold rounded-full hover:scale-105 transition-transform">
-                                                            View Details
-                                                        </Link>
-                                                    </div>
-                                                )}
-                                            </div>
+                                            {member.image && (
+                                                <div className="relative mt-4 h-44 w-full overflow-hidden rounded-xl border border-neutral-200 bg-white dark:border-neutral-800 group/card md:h-48">
+                                                    <img
+                                                        src={member.image}
+                                                        alt={`${member.name} supporting media`}
+                                                        className="h-full w-full object-contain p-2 opacity-95 transition-all duration-500 group-hover/card:scale-[1.02] group-hover/card:opacity-100"
+                                                    />
+                                                    {member.social?.website && (
+                                                        <div className="absolute inset-0 flex items-center justify-center bg-black/55 opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover/card:opacity-100">
+                                                            <Link href={member.social.website} target="_blank" className="rounded-full bg-white px-5 py-2.5 text-xs font-bold text-black transition-transform hover:scale-105">
+                                                                View Details
+                                                            </Link>
+                                                        </div>
+                                                    )}
+                                                </div>
+                                            )}
                                         </div>
                                     )
                                 }))} />

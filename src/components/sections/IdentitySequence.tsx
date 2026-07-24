@@ -2,15 +2,21 @@
 
 import React, { useRef } from "react";
 import { motion, useTransform, useSpring, easeOut, easeInOut, circOut, useMotionValueEvent } from "framer-motion";
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import { portfolioData } from "@/data/portfolio";
 import { InfiniteMarquee } from "@/components/ui/InfiniteMarquee";
 import { BrandScroller, BrandScrollerReverse } from "@/components/ui/brand-scroller";
 import { cn } from "@/lib/utils";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, BrainCircuit, Code2, Database, Network } from "lucide-react";
 import MagneticEffect from "@/components/ui/MagneticEffect";
+
+const builderSystems = [
+    { label: "Agentic AI", detail: "Multi-agent workflows", Icon: Network },
+    { label: "RAG Systems", detail: "Grounded intelligence", Icon: Database },
+    { label: "Computer Vision", detail: "Applied perception", Icon: BrainCircuit },
+    { label: "Product Engineering", detail: "Research to interface", Icon: Code2 },
+];
 
 const BlurInUpText = ({ text, animate }: { text: string; animate: boolean }) => {
     const words = text.split(" ");
@@ -55,7 +61,6 @@ interface IdentitySequenceProps {
 
 export const IdentitySequence = ({ scrollYProgress, isVisible }: IdentitySequenceProps) => {
     const t = useTranslations("about");
-    const [isHovered, setIsHovered] = React.useState(false);
     const [isTextAnimated, setIsTextAnimated] = React.useState(false);
 
     // Map the parent's scroll progress (0.4 to 0.85) to local progress (0 to 1).
@@ -69,12 +74,11 @@ export const IdentitySequence = ({ scrollYProgress, isVisible }: IdentitySequenc
 
     // 2. Internal Content Scroll
     const contentY = useTransform(localProgress, [0.35, 1], ["0%", "-70%"], { ease: easeInOut });
-    const imageParallaxY = useTransform(localProgress, [0.35, 1], ["-10%", "10%"], { ease: easeInOut });
 
     // 3. Elements specific animations
     const phase0Opacity = useTransform(localProgress, [0, 0.15], [1, 0]);
     const cardContentOpacity = useTransform(localProgress, [0.1, 0.3], [0, 1]);
-    const photoScale = useTransform(localProgress, [0.3, 0.8], [1.15, 1], { ease: easeInOut });
+    const bannerScale = useTransform(localProgress, [0.3, 0.8], [1.06, 1], { ease: easeInOut });
     const textOpacity = useTransform(localProgress, [0.85, 1], [0, 1]);
 
     useMotionValueEvent(localProgress, "change", (latest) => {
@@ -97,16 +101,6 @@ export const IdentitySequence = ({ scrollYProgress, isVisible }: IdentitySequenc
 
     const { resolvedTheme } = useTheme();
     const cardBgValue = resolvedTheme === 'dark' ? cardBgDark : cardBg;
-
-    // Dynamic vault frame gradients that always match the card's transitioning background
-    const vaultGradientDown = useTransform(cardBgValue, (color: string) => {
-        const hex = color.replace('#', '');
-        return `linear-gradient(to bottom, #${hex}, #${hex}00)`;
-    });
-    const vaultGradientUp = useTransform(cardBgValue, (color: string) => {
-        const hex = color.replace('#', '');
-        return `linear-gradient(to top, #${hex}, #${hex}00)`;
-    });
 
     const marqueeItems = [
         <span key="1" className="text-[10rem] md:text-[16rem] font-black uppercase tracking-tighter mx-12 text-black dark:text-white leading-none">
@@ -202,58 +196,73 @@ export const IdentitySequence = ({ scrollYProgress, isVisible }: IdentitySequenc
                         </motion.div>
                     </div>
 
-                    {/* Phase 2: The Large Portrait (The "Explore" area) */}
-                    <div className="relative w-full h-[100vh] flex flex-col items-center flex-shrink-0 px-4 md:px-10 lg:px-20">
-                        {/* Sizing wrapper - not clipped */}
-                        <div
-                            onMouseEnter={() => setIsHovered(true)}
-                            onMouseLeave={() => setIsHovered(false)}
-                            className="relative w-full h-full max-w-[1500px] group/photo cursor-pointer"
+                    {/* Phase 2: Responsive builder banner */}
+                    <div className="relative flex h-[100vh] w-full flex-shrink-0 items-center justify-center px-4 md:px-10 lg:px-20">
+                        <motion.div
+                            style={{ scale: bannerScale }}
+                            className="group/banner relative h-[82vh] min-h-[540px] w-full max-w-[1500px] overflow-hidden rounded-[2rem] border border-white/10 bg-[#090b0e] text-white shadow-[0_40px_120px_rgba(0,0,0,0.38)] md:rounded-[3rem]"
                         >
-                            {/* Image area - THIS is what clips. Vault frame is OUTSIDE this. */}
-                            <div className="absolute inset-0 overflow-hidden">
-                                <motion.div
-                                    style={{
-                                        scale: photoScale,
-                                    }}
-                                    animate={{
-                                        filter: isHovered ? "grayscale(0%) contrast(1)" : "grayscale(100%) contrast(1.1)",
-                                    }}
-                                    transition={{ duration: 0.8, ease: "easeOut" }}
-                                    className="relative w-full h-full"
-                                >
-                                    <div className="absolute inset-0">
-                                        {/* Parallax wrapper */}
-                                        <div className="absolute w-[calc(100%+100px)] h-[130vh] -top-[15vh] -left-[50px]">
-                                            <motion.div 
-                                                className="relative h-full w-full" 
-                                                style={{ y: imageParallaxY }}
-                                            >
-                                                <Image
-                                                    src={portfolioData.personal.avatar}
-                                                    alt="Profile"
-                                                    fill
-                                                    className="object-cover object-bottom grayscale-0"
-                                                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 100vw"
-                                                    priority
-                                                />
-                                            </motion.div>
-                                        </div>
-                                    </div>
-                                </motion.div>
-                            </div>
+                            <div
+                                className="pointer-events-none absolute inset-0 opacity-35"
+                                style={{
+                                    backgroundImage:
+                                        "linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)",
+                                    backgroundSize: "56px 56px",
+                                }}
+                            />
+                            <div className="pointer-events-none absolute -left-24 top-1/4 h-72 w-72 rounded-full bg-[#d1ff4d]/15 blur-[100px]" />
+                            <div className="pointer-events-none absolute -right-20 bottom-0 h-80 w-80 rounded-full bg-blue-500/15 blur-[120px]" />
 
-                            {/* Vault frame - OUTSIDE overflow-hidden, extends 1px beyond clip edge to cover it */}
-                            <div className="absolute inset-0 pointer-events-none z-20">
-                                {/* Top bar: -top-px + h-[52px] covers the clip edge by 1px */}
-                                <motion.div style={{ backgroundColor: cardBgValue }} className="absolute -top-px left-0 w-full h-[52px]" />
-                                <motion.div style={{ background: vaultGradientDown }} className="absolute top-[50px] left-0 w-full h-32" />
-                                
-                                {/* Bottom bar: -bottom-px + h-[52px] covers the clip edge by 1px */}
-                                <motion.div style={{ backgroundColor: cardBgValue }} className="absolute -bottom-px left-0 w-full h-[52px]" />
-                                <motion.div style={{ background: vaultGradientUp }} className="absolute bottom-[50px] left-0 w-full h-32" />
+                            <div className="relative flex h-full flex-col p-5 sm:p-8 md:p-8 lg:p-12 xl:p-16">
+                                <div className="flex items-center justify-between border-b border-white/10 pb-4">
+                                    <div className="flex items-center gap-2 text-[9px] font-black uppercase tracking-[0.24em] text-white/55 sm:text-[10px]">
+                                        <span className="h-2 w-2 animate-pulse rounded-full bg-[#d1ff4d]" />
+                                        Builder profile · Online
+                                    </div>
+                                    <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-white/35 sm:text-[10px]">Pune · India</span>
+                                </div>
+
+                                <div className="grid flex-1 items-center gap-6 py-6 md:grid-cols-[1.08fr_0.92fr] md:gap-8 lg:gap-12">
+                                    <div>
+                                        <p className="mb-4 font-mono text-[10px] font-bold uppercase tracking-[0.26em] text-[#d1ff4d] sm:text-xs">AI / ML · Research / Product</p>
+                                        <h2 className="max-w-4xl text-4xl font-black leading-[0.92] tracking-[-0.055em] sm:text-5xl lg:text-7xl xl:text-8xl">
+                                            Intelligence,
+                                            <br />
+                                            engineered for
+                                            <br />
+                                            <span className="text-[#d1ff4d]">real use.</span>
+                                        </h2>
+                                        <p className="mt-5 max-w-2xl text-sm leading-relaxed text-white/55 sm:text-base lg:text-lg">
+                                            AI/ML Engineer & Product Builder connecting models, data, APIs and interfaces into systems people can trust and use.
+                                        </p>
+                                    </div>
+
+                                    <div className="grid grid-cols-2 gap-2 sm:gap-3">
+                                        {builderSystems.map(({ label, detail, Icon }, index) => (
+                                            <motion.div
+                                                key={label}
+                                                initial={{ opacity: 0, y: 16 }}
+                                                whileInView={{ opacity: 1, y: 0 }}
+                                                viewport={{ once: true }}
+                                                transition={{ delay: index * 0.08 }}
+                                                className="rounded-2xl border border-white/10 bg-white/[0.045] p-3 backdrop-blur-sm transition-colors duration-300 group-hover/banner:border-white/20 sm:p-5"
+                                            >
+                                                <div className="mb-5 flex h-8 w-8 items-center justify-center rounded-xl bg-[#d1ff4d] text-black sm:h-10 sm:w-10">
+                                                    <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
+                                                </div>
+                                                <p className="text-xs font-black sm:text-sm">{label}</p>
+                                                <p className="mt-1 text-[9px] leading-relaxed text-white/40 sm:text-[11px]">{detail}</p>
+                                            </motion.div>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                <div className="hidden items-center justify-between border-t border-white/10 pt-4 text-[9px] font-bold uppercase tracking-[0.2em] text-white/35 sm:flex">
+                                    <span>Research → Engineering → Product</span>
+                                    <span className="text-[#d1ff4d]">Build · Learn · Lead</span>
+                                </div>
                             </div>
-                        </div>
+                        </motion.div>
                     </div>
 
                     {/* Phase 3: Final Layout Text */}

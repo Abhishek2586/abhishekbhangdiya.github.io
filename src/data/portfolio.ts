@@ -376,6 +376,7 @@ const experiences: Experience[] = [
         type: 'internship',
         externalLink: 'https://www.flyrank.com/',
         impact: ['Contributing to production AI product experiences'],
+        galleryImages: ['/experience/flyrank-front-end-ai-intern.png'],
     },
     {
         id: 'unstop-campus-champion',
@@ -417,6 +418,7 @@ const experiences: Experience[] = [
         type: 'internship',
         externalLink: ['https://file-ai-five.vercel.app/', repo('File-AI')],
         impact: ['Received Best UI Design recognition', 'Delivered an end-to-end enterprise AI prototype'],
+        galleryImages: ['/certificates/infosys-internship-6.jpg'],
     },
     {
         id: 'prof-8',
@@ -445,7 +447,7 @@ const experiences: Experience[] = [
         location: 'Pune, Maharashtra',
         type: 'volunteer',
         impact: ['Supported 200+ member operations', 'Helped grow participation by more than 30%'],
-        galleryImages: ['/experience/ieee-cis-management-secretary.jpeg'],
+        galleryImages: ['/experience/ieee-cis-team.webp', '/experience/ieee-cis-management-secretary.jpeg'],
     },
     {
         id: 'lead-3',
@@ -551,6 +553,7 @@ const experiences: Experience[] = [
         isOngoing: false,
         location: 'India · Remote',
         type: 'internship',
+        galleryImages: ['/certificates/aicte-data-analytics-ai-llms.jpg'],
     },
 ];
 
@@ -1120,6 +1123,16 @@ export const portfolioData: PortfolioData = {
             type: 'image',
             url: '/experience/ieee-cis-management-secretary.jpeg',
             thumbnail: '/experience/ieee-cis-management-secretary.jpeg',
+            category: 'Leadership',
+        },
+        {
+            id: 'gallery-ieee-cis-team',
+            title: 'Team IEEE CIS VIT Pune',
+            description: 'The IEEE Computational Intelligence Society student team at VIT Pune.',
+            date: '2026-01-15',
+            type: 'image',
+            url: '/experience/ieee-cis-team.webp',
+            thumbnail: '/experience/ieee-cis-team.webp',
             category: 'Leadership',
         },
         {
