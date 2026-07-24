@@ -1,13 +1,13 @@
 import React, { useEffect, useState, useRef } from 'react';
-import Image from 'next/image';
 import { motion, useMotionValue, useTransform, PanInfo, animate } from 'framer-motion';
+import { TechLogo } from '@/components/ui/TechLogo';
 
 interface ArchedIconsProps {
-  icons: string[];
+  items: Array<{ name: string; icon: string }>;
 }
 
 
-export function ArchedTechIconsInteractive({ icons }: ArchedIconsProps) {
+export function ArchedTechIconsInteractive({ items }: ArchedIconsProps) {
   const [mounted, setMounted] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
@@ -139,11 +139,11 @@ export function ArchedTechIconsInteractive({ icons }: ArchedIconsProps) {
               translateZ: 0 
             }}
           >
-            {icons.map((icon, i) => {
-              const angle = (i / icons.length) * 360;
+            {items.map((item, i) => {
+              const angle = (i / items.length) * 360;
               return (
                 <div 
-                  key={`icon-${icon}-${i}`} 
+                  key={`icon-${item.name}-${i}`}
                   className="absolute inset-0 preserve-3d" 
                   style={{ transform: `rotate(${angle}deg)` }}
                 >
@@ -157,17 +157,12 @@ export function ArchedTechIconsInteractive({ icons }: ArchedIconsProps) {
                         translateZ: 0 
                       }}
                     >
-                      <div className="w-full h-full relative" style={{ WebkitBackfaceVisibility: 'hidden', backfaceVisibility: 'hidden' }}>
-                          <Image 
-                            src={icon} 
-                            alt={`tech-icon-${i}`} 
-                            fill 
-                            className="object-contain opacity-90 transform-gpu" 
-                            unoptimized 
-                            priority={true} 
-                            draggable={false}
-                          />
-                      </div>
+                      <TechLogo
+                        name={item.name}
+                        src={item.icon}
+                        className="h-full w-full rounded-[10px] border-0 shadow-none"
+                        imageClassName="opacity-90"
+                      />
                     </motion.div>
                   </div>
                 </div>

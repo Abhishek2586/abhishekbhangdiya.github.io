@@ -46,7 +46,7 @@ function getPortfolioReply(question: string): string {
     }
 
     if (query.includes("skill") || query.includes("technology") || query.includes("stack")) {
-        return "His core stack includes **Python, TypeScript, React, Next.js, FastAPI, RAG, LangChain, TensorFlow, PyTorch, OpenCV, SQL, Firebase and Docker**, with a focus on agentic AI and healthcare intelligence.";
+        return "His stack spans **Python, SQL, JavaScript, TypeScript, Java, C/C++, React 18, FastAPI, Flask, Node.js, Express.js, MySQL, MongoDB and Firebase**. For AI and data systems he works with **RAG, embeddings, LLM APIs, Pandas, NumPy, PyTorch, TensorFlow, Hugging Face, LangChain, OpenCV, YOLOv8, Vertex AI and Gemini API**, supported by Docker, Git and GitHub.";
     }
 
     if (query.includes("experience") || query.includes("intern") || query.includes("career")) {

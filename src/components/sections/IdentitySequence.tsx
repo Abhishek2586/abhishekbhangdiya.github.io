@@ -79,10 +79,13 @@ export const IdentitySequence = ({ scrollYProgress, isVisible }: IdentitySequenc
     const phase0Opacity = useTransform(localProgress, [0, 0.15], [1, 0]);
     const cardContentOpacity = useTransform(localProgress, [0.1, 0.3], [0, 1]);
     const bannerScale = useTransform(localProgress, [0.3, 0.8], [1.06, 1], { ease: easeInOut });
-    const textOpacity = useTransform(localProgress, [0.85, 1], [0, 1]);
+    // Reveal the final profile and ecosystem while they are actually inside the
+    // viewport. Waiting until the end of the pinned sequence made the content
+    // fade in only after it had already moved above shorter/full-screen windows.
+    const textOpacity = useTransform(localProgress, [0.38, 0.52], [0, 1]);
 
     useMotionValueEvent(localProgress, "change", (latest) => {
-        if (latest > 0.85 && !isTextAnimated) {
+        if (latest > 0.42 && !isTextAnimated) {
             setIsTextAnimated(true);
         }
     });

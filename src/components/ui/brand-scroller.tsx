@@ -1,32 +1,21 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import { motion } from "framer-motion";
 import { portfolioData } from "@/data/portfolio";
-import { cn } from "@/lib/utils";
+import { TechLogo } from "@/components/ui/TechLogo";
 
-const techStackItems = [
-    // 5 AI & Data
-    ...portfolioData.techStack.filter(s => s.name === 'TensorFlow' || s.name === 'PyTorch' || s.name === 'LangChain' || s.name === 'Scikit-learn' || s.name === 'OpenCV'),
-    // 5 Software Engineering
-    ...portfolioData.techStack.filter(s => s.name === 'TypeScript' || s.name === 'Next.js' || s.name === 'Python' || s.name === 'Node.js' || s.name === 'React')
-].slice(0, 10);
-
-const toolItems = portfolioData.tools.slice(0, 10);
+const stackMidpoint = Math.ceil(portfolioData.techStack.length / 2);
+const primaryStackItems = portfolioData.techStack.slice(0, stackMidpoint);
+const ecosystemItems = [
+    ...portfolioData.techStack.slice(stackMidpoint),
+    ...portfolioData.tools,
+];
 
 const ScrollerItem = ({ name, icon }: { name: string; icon: string }) => (
-    <div className="flex items-center gap-4 px-12 py-4 transition-all duration-300 group">
-        <div className="relative w-10 h-10 flex-shrink-0 transition-all duration-500">
-            <Image
-                src={icon}
-                alt={name}
-                fill
-                className="object-contain"
-                unoptimized
-            />
-        </div>
-        <p className="text-xl font-bold text-zinc-600 dark:text-zinc-400 group-hover:text-black dark:group-hover:text-white transition-colors duration-500 whitespace-nowrap">
+    <div className="group mx-2 flex items-center gap-3 rounded-2xl border border-black/10 bg-white/70 px-4 py-3 shadow-sm backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-black/20 hover:bg-white dark:border-white/10 dark:bg-white/[0.045] dark:hover:border-white/20 dark:hover:bg-white/[0.08] md:mx-2.5 md:gap-4 md:px-5 md:py-3.5">
+        <TechLogo name={name} src={icon} className="h-10 w-10 rounded-xl md:h-11 md:w-11" />
+        <p className="whitespace-nowrap text-sm font-bold text-zinc-700 transition-colors duration-300 group-hover:text-black dark:text-zinc-300 dark:group-hover:text-white md:text-base">
             {name}
         </p>
     </div>
@@ -34,26 +23,25 @@ const ScrollerItem = ({ name, icon }: { name: string; icon: string }) => (
 
 export const BrandScroller = () => {
     return (
-        <div className="relative flex overflow-hidden py-2 w-full px-8 md:px-16 lg:px-24 [mask-image:linear-gradient(to_right,_rgba(0,_0,_0,_0),rgba(0,_0,_0,_1)_10%,rgba(0,_0,_0,_1)_90%,rgba(0,_0,_0,_0))]">
+        <div className="relative flex w-full overflow-hidden py-2 [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]">
             <motion.div
                 animate={{
                     x: ["-50%", "0%"],
                 }}
                 transition={{
-                    duration: 30,
+                    duration: 52,
                     ease: "linear",
                     repeat: Infinity,
                 }}
-                className="flex whitespace-nowrap"
+                className="flex whitespace-nowrap py-1"
             >
-                {/* Render twice for seamless loop */}
                 <div className="flex shrink-0">
-                    {techStackItems.map((item, idx) => (
+                    {primaryStackItems.map((item, idx) => (
                         <ScrollerItem key={`tech-1-${idx}`} name={item.name} icon={item.icon} />
                     ))}
                 </div>
                 <div className="flex shrink-0">
-                    {techStackItems.map((item, idx) => (
+                    {primaryStackItems.map((item, idx) => (
                         <ScrollerItem key={`tech-2-${idx}`} name={item.name} icon={item.icon} />
                     ))}
                 </div>
@@ -64,26 +52,25 @@ export const BrandScroller = () => {
 
 export const BrandScrollerReverse = () => {
     return (
-        <div className="relative flex overflow-hidden py-2 w-full px-8 md:px-16 lg:px-24 [mask-image:linear-gradient(to_right,_rgba(0,_0,_0,_0),rgba(0,_0,_0,_1)_10%,rgba(0,_0,_0,_1)_90%,rgba(0,_0,_0,_0))]">
+        <div className="relative flex w-full overflow-hidden py-2 [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]">
             <motion.div
                 animate={{
                     x: ["0%", "-50%"],
                 }}
                 transition={{
-                    duration: 30,
+                    duration: 58,
                     ease: "linear",
                     repeat: Infinity,
                 }}
-                className="flex whitespace-nowrap"
+                className="flex whitespace-nowrap py-1"
             >
-                {/* Render twice for seamless loop */}
                 <div className="flex shrink-0">
-                    {toolItems.map((item, idx) => (
+                    {ecosystemItems.map((item, idx) => (
                         <ScrollerItem key={`tool-1-${idx}`} name={item.name} icon={item.icon} />
                     ))}
                 </div>
                 <div className="flex shrink-0">
-                    {toolItems.map((item, idx) => (
+                    {ecosystemItems.map((item, idx) => (
                         <ScrollerItem key={`tool-2-${idx}`} name={item.name} icon={item.icon} />
                     ))}
                 </div>

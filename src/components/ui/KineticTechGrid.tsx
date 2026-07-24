@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { motion } from 'framer-motion';
-import Image from 'next/image';
 import { usePerformance } from '@/hooks/usePerformance';
+import { TechLogo } from '@/components/ui/TechLogo';
 
 interface TechItem {
     name: string;
@@ -17,10 +17,24 @@ interface KineticTechGridProps {
 // Map tech names to descriptions that mimic the professional tone of Image 1
 const techDescriptions: Record<string, string> = {
     'Python': 'High-performance AI modeling and automation.',
+    'SQL': 'Structured querying and relational data design.',
     'TypeScript': 'Type-safe scalable application logic.',
     'JavaScript': 'Dynamic and interactive web development.',
+    'Java': 'Object-oriented application and systems development.',
+    'C': 'Efficient low-level programming and core algorithms.',
+    'C++': 'Performance-focused systems and object-oriented programming.',
+    'HTML5': 'Semantic, accessible web document structure.',
+    'CSS3': 'Responsive visual systems and modern web layouts.',
     'Solidity': 'Immutable blockchain smart contracts.',
-    'React': 'Interactive component-based user interfaces.',
+    'REST APIs': 'Reliable interfaces between products, services and models.',
+    'FastAPI': 'High-performance Python services for AI and data products.',
+    'Flask': 'Focused Python APIs and lightweight backend applications.',
+    'Express.js': 'Flexible Node.js services and REST endpoints.',
+    'ETL / Data Pipelines': 'Repeatable data ingestion, transformation and delivery.',
+    'RAG': 'Grounded generation through targeted knowledge retrieval.',
+    'Embeddings': 'Semantic representations for search and retrieval.',
+    'LLM APIs': 'Production integration of large language model capabilities.',
+    'React 18': 'Interactive component-based user interfaces.',
     'Next.js': 'Production-grade React application framework.',
     'Node.js': 'Scalable asynchronous server-side execution.',
     'TensorFlow': 'Deep learning and neural network architectures.',
@@ -28,14 +42,26 @@ const techDescriptions: Record<string, string> = {
     'Pandas': 'High-performance data manipulation and analysis.',
     'NumPy': 'Fundamental scientific computing capabilities.',
     'Tailwind CSS': 'Rapid utility-first styling and design.',
+    'Bootstrap': 'Responsive interfaces built from proven components.',
+    'PWA': 'Installable, resilient and app-like web experiences.',
+    'Firebase': 'Managed application data, authentication and hosting.',
+    'MySQL': 'Reliable relational storage for full-stack applications.',
     'Redis': 'In-memory data structure store and caching.',
     'PostgreSQL': 'Robust relational database architecture.',
     'Kubernetes': 'Automated container deployment and scaling.',
     'Docker': 'Standardized containerized environments.',
+    'Git': 'Traceable version control and collaborative development.',
+    'GitHub': 'Source collaboration, automation and project delivery.',
     'Terraform': 'Infrastructure as code provisioning.',
     'LangChain': 'Large language model application orchestration.',
+    'LangGraph': 'Stateful agent workflows and multi-step orchestration.',
+    'Hugging Face': 'Model and transformer workflows for applied AI.',
     'PyTorch': 'Dynamic neural networks for research and production.',
     'OpenCV': 'Real-time computer vision capabilities.',
+    'YOLOv8': 'Real-time object detection and vision inference.',
+    'NLP': 'Language understanding, extraction and semantic workflows.',
+    'Computer Vision': 'Visual detection, OCR and image understanding.',
+    'Google Cloud (Vertex AI + Gemini API)': 'Managed cloud AI, model APIs and deployment.',
 };
 
 export const KineticTechGrid = ({ items, className }: KineticTechGridProps) => {
@@ -81,18 +107,12 @@ const TechCard = ({ tech, idx, isLowPowerMode }: { tech: TechItem, idx: number, 
             <div className="absolute inset-0 bg-gradient-to-r from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-[20px]" />
 
             {/* Left Icon Container equivalent to the medical icons in image 1 */}
-            <div className="w-[60px] h-[60px] rounded-[14px] flex-shrink-0 flex items-center justify-center bg-gray-50 dark:bg-background relative overflow-hidden transition-all group-hover:bg-white dark:group-hover:bg-background/80 shadow-inner group-hover:shadow-md">
-                <div className="w-8 h-8 relative">
-                    <Image
-                        src={tech.icon}
-                        alt={tech.name}
-                        fill
-                        className="object-contain grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-300 unoptimized"
-                        unoptimized
-                        loading="lazy"
-                    />
-                </div>
-            </div>
+            <TechLogo
+                name={tech.name}
+                src={tech.icon}
+                className="h-[60px] w-[60px] rounded-[14px] transition-all group-hover:shadow-md"
+                imageClassName="grayscale transition-all duration-300 group-hover:scale-110 group-hover:grayscale-0"
+            />
 
             {/* Right Text Content Container */}
             <div className="flex flex-col flex-grow text-left justify-center pr-2 relative z-10 overflow-hidden">

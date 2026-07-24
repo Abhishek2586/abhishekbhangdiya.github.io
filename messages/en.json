@@ -79,8 +79,8 @@
         "coreEngineering": {
             "label": "Core Engineering",
             "title": "Proven <span class='text-primary italic font-serif font-light lowercase'>stack.</span> <br /> Measurable <span class='italic font-serif font-light text-foreground'>results.</span>",
-            "p1": "I develop applied AI systems using PyTorch, Scikit-learn, LangGraph and retrieval-augmented generation, exposing models through FastAPI services.",
-            "p2": "I connect those systems to full-stack products using React, Next.js, TypeScript, Firebase and carefully designed user workflows.",
+            "p1": "I develop applied AI systems using PyTorch, TensorFlow, Hugging Face, LangChain, RAG, embeddings, OpenCV and YOLOv8, exposing models through FastAPI, Flask and Node.js services.",
+            "p2": "I connect those systems to full-stack products using React 18, Next.js, TypeScript, Firebase, MySQL, MongoDB, Tailwind CSS and progressive web-app workflows.",
             "p3": "My work is grounded in evaluation, clear interfaces and production-minded engineering—from research prototype to usable product.",
             "gpa": "Academic GPA",
             "projects": "Projects Built",
@@ -102,7 +102,7 @@
             "title": "Architecting Scalable Systems <br /> Where Intelligence Meets Engineering.",
             "narrativeLabel": "Core Narrative",
             "narrative": "As a B.Tech CSE (AI & ML) student at VIT Pune, I focus on building systems that bridge research foundations with production-ready implementation.",
-            "narrative2": "My work combines algorithmic thinking, backend engineering, and scalable architecture to deliver solutions that are intelligent, reliable, and built for real-world impact.",
+            "narrative2": "My work combines Python and TypeScript, REST APIs, data pipelines, cloud AI, computer vision and modern full-stack engineering to deliver reliable systems built for real-world impact.",
             "pillars": {
                 "reliable": {
                     "title": "Robust by Design",
@@ -359,7 +359,7 @@
             },
             {
                 "q": "What is your typical tech stack for production?",
-                "a": "For AI projects I primarily use Python, PyTorch, Scikit-learn, YOLO, LangGraph and FastAPI. For product interfaces I use React, Next.js, TypeScript, Tailwind CSS and Firebase."
+                "a": "For AI and data products I use Python, RAG, embeddings, LLM APIs, PyTorch, TensorFlow, Hugging Face, LangChain, OpenCV, YOLOv8, Pandas and NumPy. I build REST backends with FastAPI, Flask, Node.js and Express.js, then connect them to React 18, TypeScript, Tailwind CSS, Firebase, MySQL or MongoDB interfaces and deploy with Google Cloud, Docker, Git and GitHub."
             },
             {
                 "q": "Do you have experience with enterprise or lab projects?",

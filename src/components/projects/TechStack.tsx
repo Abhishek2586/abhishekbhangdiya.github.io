@@ -51,6 +51,23 @@ const TECH_DESCRIPTIONS: Record<string, string> = {
 
 const DEFAULT_DESCRIPTION = "A key technology in this project's ecosystem, selected for its efficiency, reliability, and specific capability to solve core engineering challenges.";
 
+const TECH_ALIASES: Record<string, string> = {
+    react: 'React 18',
+    express: 'Express.js',
+    html: 'HTML5',
+    css: 'CSS3',
+    'google cloud': 'Google Cloud (Vertex AI + Gemini API)',
+    huggingface: 'Hugging Face',
+    yolo: 'YOLOv8',
+};
+
+const findTechIcon = (name: string) => {
+    const normalizedName = TECH_ALIASES[name.toLowerCase()] || name;
+    return portfolioData.techStack.find(
+        (tech: TechStackType) => tech.name.toLowerCase() === normalizedName.toLowerCase()
+    )?.icon;
+};
+
 // Physics Constants
 const MAGNETIC_FORCE = 0.8;
 const DAMPING = 0.96;
@@ -80,7 +97,7 @@ export function TechStack({ techStack, tools, isLowPowerMode }: TechStackProps &
             const startX = width / 2 + Math.cos(angle) * distance;
             const startY = height / 2 + Math.sin(angle) * distance;
 
-            const icon = portfolioData.techStack.find((t: TechStackType) => t.name.toLowerCase() === name.toLowerCase())?.icon ||
+            const icon = findTechIcon(name) ||
                 portfolioData.tools.find((t: Tool) => t.name.toLowerCase() === name.toLowerCase())?.icon;
 
             return {
@@ -248,7 +265,7 @@ export function TechStack({ techStack, tools, isLowPowerMode }: TechStackProps &
                         <div className="absolute inset-0 flex items-center justify-center p-8">
                             <div className="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-8 gap-4 sm:gap-6 max-w-5xl mx-auto">
                                 {[...techStack, ...(tools || [])].map((item, idx) => {
-                                    const icon = portfolioData.techStack.find((t: TechStackType) => t.name.toLowerCase() === item.toLowerCase())?.icon ||
+                                    const icon = findTechIcon(item) ||
                                         portfolioData.tools.find((t: Tool) => t.name.toLowerCase() === item.toLowerCase())?.icon;
                                     const isHero = ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Three.js', 'Node.js', 'Go', 'Python'].includes(item);
 
@@ -346,9 +363,9 @@ export function TechStack({ techStack, tools, isLowPowerMode }: TechStackProps &
                         >
                             {/* Icon */}
                             <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-black/5 to-black/0 dark:from-white/10 dark:to-white/5 p-3 shrink-0 border border-black/5 dark:border-white/5 group-hover:scale-105 transition-transform shadow-inner">
-                                {portfolioData.techStack.find((t: TechStackType) => t.name.toLowerCase() === tech.toLowerCase())?.icon ? (
+                                {findTechIcon(tech) ? (
                                     <img
-                                        src={portfolioData.techStack.find((t: TechStackType) => t.name.toLowerCase() === tech.toLowerCase())?.icon}
+                                        src={findTechIcon(tech)}
                                         alt={tech}
                                         className={cn(
                                             "w-full h-full object-contain drop-shadow-lg",
@@ -361,7 +378,7 @@ export function TechStack({ techStack, tools, isLowPowerMode }: TechStackProps &
                                         }}
                                     />
                                 ) : null}
-                                <div className={cn("hidden w-full h-full flex items-center justify-center font-bold text-lg text-foreground/50", !portfolioData.techStack.find((t: TechStackType) => t.name.toLowerCase() === tech.toLowerCase())?.icon && "flex")}>
+                                <div className={cn("hidden w-full h-full flex items-center justify-center font-bold text-lg text-foreground/50", !findTechIcon(tech) && "flex")}>
                                     {tech[0]}
                                 </div>
                             </div>

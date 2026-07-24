@@ -2,8 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { portfolioData } from '@/data/portfolio';
-import Image from 'next/image';
-import { cn } from '@/lib/utils';
+import { TechLogo } from '@/components/ui/TechLogo';
 
 // Logo mapping - keeping the existing refined mappings
 const toolLogos: Record<string, string> = {
@@ -118,18 +117,12 @@ const ToolPill = ({ tool }: { tool: any }) => {
 
     return (
         <div className="flex items-center gap-6 px-10 py-5 bg-[#0a0a0a]/10 dark:bg-white/5 backdrop-blur-xl border border-black/10 dark:border-white/10 rounded-full transition-all duration-300 hover:scale-105 hover:bg-black/20 dark:hover:bg-white/10 group select-none">
-            <div className="relative w-10 h-10 md:w-12 md:h-12 shrink-0">
-                <Image
-                    src={iconUrl}
-                    alt={tool.name}
-                    fill
-                    className={cn(
-                        "object-contain filter grayscale transition-all duration-500 group-hover:grayscale-0 group-hover:drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]",
-                        tool.name === 'GitHub' && "dark:invert"
-                    )}
-                    unoptimized
-                />
-            </div>
+            <TechLogo
+                name={tool.name}
+                src={iconUrl}
+                className="h-10 w-10 md:h-12 md:w-12"
+                imageClassName="grayscale transition-all duration-500 group-hover:grayscale-0"
+            />
             <span className="text-xl md:text-2xl font-bold uppercase tracking-[0.1em] text-black/70 dark:text-white/70 group-hover:text-black dark:group-hover:text-white transition-colors duration-300">
                 {tool.name}
             </span>

@@ -309,7 +309,10 @@ export default function SkillsPage() {
                         <div className="relative w-full flex flex-col justify-center items-center mb-0">
                             <ArchedTechIconsInteractive
                                 key="arched-tech-icons-interactive"
-                                icons={portfolioData.techStack.map(t => techLogos[t.name] || (t.icon?.includes('http') ? t.icon : `https://cdn.simpleicons.org/${t.name.toLowerCase().replace(/[\s.]/g, '')}`))}
+                                items={portfolioData.techStack.slice(0, 24).map(t => ({
+                                    name: t.name,
+                                    icon: techLogos[t.name] || t.icon
+                                }))}
                             />
 
                             <motion.div

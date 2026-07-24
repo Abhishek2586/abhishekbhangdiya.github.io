@@ -83,6 +83,7 @@ import { ThemeAwareClickSpark } from '@/components/ui/ThemeAwareClickSpark';
 import { ConditionalNavigation } from '@/components/layout/ConditionalNavigation';
 import { ArcPreloaderWrapper } from '@/components/layout/ArcPreloaderWrapper';
 import { ChatBot } from '@/components/layout/ChatBot';
+import { ScrollPositionManager } from '@/components/layout/ScrollPositionManager';
 
 export default async function RootLayout({
     children,
@@ -98,6 +99,7 @@ export default async function RootLayout({
                 <ThemeProvider>
                     <I18nProvider locale={locale} messages={messages}>
                         <SmoothScrollProvider>
+                            <ScrollPositionManager />
                             <ThemeAwareClickSpark>
                                 <ArcPreloaderWrapper>
                                     <ConditionalNavigation>

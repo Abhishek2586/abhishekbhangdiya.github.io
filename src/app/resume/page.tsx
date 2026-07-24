@@ -92,9 +92,17 @@ export default function ResumePage() {
 
                         <section>
                             <SectionTitle>Core skills</SectionTitle>
-                            <div className="flex flex-wrap gap-2">
-                                {["Agentic AI", "RAG & LLMs", "Computer Vision", "Healthcare AI", "Python", "TypeScript", "React", "FastAPI", "LangGraph", "PyTorch", "Scikit-learn", "Firebase", "SQL"].map((skill) => (
-                                    <span key={skill} className="rounded-full border border-neutral-200 px-3 py-1.5 text-xs font-bold dark:border-neutral-700">{skill}</span>
+                            <div className="space-y-4 text-xs leading-relaxed">
+                                {[
+                                    ["Languages", "Python, SQL, JavaScript, TypeScript, Java, C, C++, HTML5, CSS3"],
+                                    ["Backend & Data", "REST APIs, FastAPI, Flask, Node.js, Express.js, ETL pipelines, Pandas, NumPy, RAG, embeddings, LLM APIs"],
+                                    ["Web & Full-Stack", "React 18, Next.js, Firebase, Tailwind CSS, Bootstrap, PWA, MySQL, MongoDB"],
+                                    ["Cloud, ML & Tools", "Google Cloud, Vertex AI, Gemini API, Docker, Git, GitHub, PyTorch, TensorFlow, Hugging Face, LangChain, OpenCV, YOLOv8, NLP, Computer Vision"],
+                                ].map(([group, skills]) => (
+                                    <div key={group}>
+                                        <h3 className="mb-1 font-black text-neutral-900 dark:text-neutral-100 print:text-black">{group}</h3>
+                                        <p className="text-neutral-600 dark:text-neutral-300 print:text-neutral-700">{skills}</p>
+                                    </div>
                                 ))}
                             </div>
                         </section>
