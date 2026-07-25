@@ -52,6 +52,46 @@ export const HeroParallax = ({
     [0, 0.2],
     isMobile ? [0, 120] : [isLowPowerMode ? -100 : -500, isLowPowerMode ? 100 : 500]
   );
+
+  if (isMobile) {
+    return (
+      <section className="relative overflow-hidden bg-background px-4 pb-16 pt-32">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_85%_10%,rgba(var(--primary-rgb),0.14),transparent_35%)]" />
+        <div className="relative z-10">
+          <Header mobile />
+          <div className="mt-9 grid grid-cols-2 gap-3">
+            {products.slice(0, 4).map((product) => (
+              <a
+                key={product.title}
+                href={product.link}
+                className="group relative aspect-[0.9] min-w-0 overflow-hidden rounded-2xl border border-white/10 bg-zinc-950"
+              >
+                <Image
+                  src={product.thumbnail}
+                  fill
+                  className="object-cover opacity-70 transition-transform duration-500 group-active:scale-105"
+                  alt={product.title}
+                  sizes="(max-width: 767px) 50vw, 0px"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/15 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-3">
+                  <p className="line-clamp-2 text-xs font-black leading-snug text-white">
+                    {product.title}
+                  </p>
+                </div>
+              </a>
+            ))}
+          </div>
+          <div className="mt-5 flex items-center gap-3 text-[10px] font-black uppercase tracking-[0.18em] text-muted-foreground">
+            <span className="h-px flex-1 bg-foreground/10" />
+            Scroll for the archive
+            <span className="h-px flex-1 bg-foreground/10" />
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <div
       ref={ref}
@@ -98,20 +138,35 @@ export const HeroParallax = ({
 
 import { Mouse } from "lucide-react";
 
-export const Header = () => {
+export const Header = ({ mobile = false }: { mobile?: boolean }) => {
   const t = useTranslations('projectHeader');
   return (
-    <div className="max-w-7xl relative z-20 mx-auto pt-28 pb-10 sm:pt-32 sm:pb-0 md:pt-48 px-5 sm:px-4 w-full left-0 top-0">
-      <h1 className="text-3xl leading-tight md:text-7xl font-bold dark:text-white">
+    <div className={cn(
+      "max-w-7xl relative z-20 mx-auto w-full left-0 top-0",
+      mobile ? "px-1 pt-4 pb-0" : "pt-28 pb-10 sm:pt-32 sm:pb-0 md:pt-48 px-5 sm:px-4"
+    )}>
+      <p className={cn(
+        "mb-3 font-mono text-[10px] font-black uppercase tracking-[0.22em] text-primary",
+        !mobile && "hidden"
+      )}>
+        Selected engineering work
+      </p>
+      <h1 className={cn(
+        "font-bold dark:text-white",
+        mobile ? "max-w-xs text-[2.25rem] leading-[0.98] tracking-[-0.04em]" : "text-3xl leading-tight md:text-7xl"
+      )}>
         {t('title')}
       </h1>
       <p
-        className="max-w-2xl text-sm leading-relaxed sm:text-base md:text-xl mt-4 sm:mt-8 text-neutral-700 dark:text-neutral-200"
+        className={cn(
+          "max-w-2xl text-sm leading-relaxed text-neutral-700 dark:text-neutral-200",
+          mobile ? "mt-4" : "sm:text-base md:text-xl mt-4 sm:mt-8"
+        )}
         dangerouslySetInnerHTML={{ __html: t.raw('subtitle') }}
       />
 
       {/* Scroll Indicator */}
-      <motion.div
+      {!mobile && <motion.div
         className="absolute left-5 sm:left-4 md:left-4 -bottom-24 sm:-bottom-32 md:-bottom-48 flex flex-col items-center gap-2"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -127,7 +182,7 @@ export const Header = () => {
         <span className="text-[9px] uppercase tracking-[0.3em] text-neutral-500 font-medium">
           Scroll
         </span>
-      </motion.div>
+      </motion.div>}
     </div>
   );
 };

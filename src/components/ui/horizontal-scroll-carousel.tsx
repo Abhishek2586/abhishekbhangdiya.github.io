@@ -53,11 +53,53 @@ export const HorizontalScrollCarousel = () => {
   const x = useTransform(scrollYProgress, [0, 1], ["0%", "-68%"]);
 
   return (
-    <section
-      ref={targetRef}
-      className="relative h-[350vh] bg-background"
-    >
-      <div className="sticky top-0 flex flex-col h-screen overflow-hidden pb-8 md:pb-12">
+    <>
+      <section className="relative bg-background px-5 py-16 md:hidden">
+        <div className="mb-8">
+          <p className="mb-3 font-mono text-[10px] font-black uppercase tracking-[0.22em] text-primary">
+            Human capabilities
+          </p>
+          <h2 className="text-[2.2rem] font-black leading-[0.98] tracking-[-0.045em] text-foreground">
+            Strategic Directives
+          </h2>
+          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+            The collaborative and leadership skills behind reliable technical delivery.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3">
+          {allCards.map((card) => {
+            const Icon = card.Icon;
+            return (
+              <article
+                key={card.id}
+                className="flex min-h-48 flex-col rounded-2xl border border-border/70 bg-card/20 p-4"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-foreground/[0.06]">
+                    <Icon className="h-5 w-5 text-primary" />
+                  </div>
+                  <span className="font-mono text-[9px] font-bold text-muted-foreground">
+                    {String(card.id).padStart(2, "0")}
+                  </span>
+                </div>
+                <h3 className="mt-5 text-sm font-black leading-tight text-foreground">
+                  {card.title}
+                </h3>
+                <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
+                  {card.description}
+                </p>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      <section
+        ref={targetRef}
+        className="relative hidden h-[350vh] bg-background md:block"
+      >
+        <div className="sticky top-0 flex h-screen flex-col overflow-hidden pb-8 md:pb-12">
 
         {/* Title Section (Didorong ke paling atas layar) */}
         <div className="w-full px-6 md:px-24 pt-6 md:pt-8 lg:pt-12 z-20 flex-shrink-0">
@@ -85,8 +127,9 @@ export const HorizontalScrollCarousel = () => {
             })}
           </motion.div>
         </div>
-      </div>
-    </section>
+        </div>
+      </section>
+    </>
   );
 };
 

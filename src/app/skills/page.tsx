@@ -14,6 +14,7 @@ import { ToolsSection } from '@/components/sections/skills/ToolsSection';
 import FeatureSection from '@/components/ui/stack-feature-section';
 import { cn } from '@/lib/utils';
 import { DeferredMount } from '@/components/ui/DeferredMount';
+import { useIsMobile } from '@/hooks/use-mobile';
 
 const techLogos: Record<string, string> = {
     'TypeScript': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg',
@@ -154,6 +155,7 @@ function VaporFog({ className }: { className?: string }) {
 
 export default function SkillsPage() {
     const t = useTranslations('skills');
+    const isMobile = useIsMobile();
     const containerRef = useRef<HTMLDivElement>(null);
 
     // Mouse values
@@ -182,17 +184,22 @@ export default function SkillsPage() {
         >
             <TechSchematic />
 
-            <section className="relative h-screen flex items-end justify-center overflow-hidden pb-16">
+            <section className="relative h-[84svh] md:h-screen flex items-end justify-center overflow-hidden pb-10 md:pb-16">
                 <motion.div
                     className="absolute inset-0 z-0"
                     style={{ y: yHeroSpline, scale: scaleSpline, willChange: 'transform' }}
                 >
-                    <DeferredMount fallback={<div className="w-full h-full opacity-10 bg-zinc-800 animate-pulse" />}>
-                        <SplineScene
-                            scene="https://prod.spline.design/qVnpleqGGhqRlQYK/scene.splinecode"
-                            className="w-full h-full opacity-60 md:opacity-100"
-                        />
-                    </DeferredMount>
+                    {!isMobile && (
+                        <DeferredMount fallback={<div className="w-full h-full opacity-10 bg-zinc-800 animate-pulse" />}>
+                            <SplineScene
+                                scene="https://prod.spline.design/qVnpleqGGhqRlQYK/scene.splinecode"
+                                className="w-full h-full opacity-100"
+                            />
+                        </DeferredMount>
+                    )}
+                    {isMobile && (
+                        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(var(--primary-rgb),0.16),transparent_46%)]" />
+                    )}
                     <div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/60 to-background pointer-events-none" />
                 </motion.div>
 
@@ -212,7 +219,7 @@ export default function SkillsPage() {
                     >
                         {/* REFINED: Sleek Minimalist Typography with Elegant Hover */}
                         <motion.div 
-                            className="relative group px-10 cursor-default pointer-events-auto"
+                            className="relative group px-3 md:px-10 cursor-default pointer-events-auto"
                             initial="rest"
                             whileHover="hover"
                             animate="rest"
@@ -223,7 +230,7 @@ export default function SkillsPage() {
                                     hover: { scale: 1.02, textShadow: "0px 0px 25px rgba(255,255,255,0.2)" }
                                 }}
                                 transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                                className="relative z-10 text-[9vw] md:text-[7vw] font-semibold uppercase leading-[0.9] tracking-tight text-zinc-800 dark:text-zinc-400 group-hover:text-black dark:group-hover:text-white select-none transition-colors duration-500"
+                                className="relative z-10 text-[clamp(2.4rem,12vw,3.2rem)] md:text-[7vw] font-semibold uppercase leading-[0.9] tracking-tight text-zinc-800 dark:text-zinc-400 group-hover:text-black dark:group-hover:text-white select-none transition-colors duration-500"
                             >
                                 SKILLS & TOOLS
 
@@ -293,7 +300,7 @@ export default function SkillsPage() {
             </section>
 
             {/* VAPOR TRANSITION */}
-            <div className="relative h-64 -mt-32 z-20 pointer-events-none">
+            <div className="relative h-32 -mt-16 md:h-64 md:-mt-32 z-20 pointer-events-none">
                 <div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/80 to-background" />
                 <VaporFog className="opacity-30" />
             </div>
@@ -301,7 +308,7 @@ export default function SkillsPage() {
             <DeferredMount>
                 <HorizontalScrollCarousel />
                 <HardSkills />
-                <section className="pt-12 pb-48 px-8 relative overflow-hidden bg-background">
+                <section className="pt-12 pb-24 px-4 sm:px-8 md:pb-48 relative overflow-hidden bg-background">
                     <div className="absolute inset-0 z-0 pointer-events-none opacity-20">
                     </div>
 

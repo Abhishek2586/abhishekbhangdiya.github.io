@@ -35,6 +35,7 @@ import { HeroVisual } from "@/components/sections/HeroVisual";
 import StatsSection from "@/components/sections/StatsSection";
 import CTASection from "@/components/sections/CTASection";
 import { usePreloadState } from "@/components/ui/arc-preloader-hero";
+import { MobileHomeExperience } from "@/components/sections/MobileHomeExperience";
 
 
 // ─── Helpers (Keeping Original Design) ───────────────────────────────────────
@@ -67,6 +68,7 @@ const MetricCTAHijack = () => {
 
 export default function HomePage() {
     const { phase } = usePreloadState();
+    const isMobile = useIsMobile();
     const [isLoading, setIsLoading] = useState(true);
     const [isInitialLoadingExit, setIsInitialLoadingExit] = useState(false);
     const [skipAnimation, setSkipAnimation] = useState(false);
@@ -130,14 +132,20 @@ export default function HomePage() {
                 }}
                 className="relative overflow-x-clip will-change-transform will-change-opacity"
             >
-                <HeroVisual isExiting={isReadyToAnimate} />
+                {isMobile ? (
+                    <MobileHomeExperience />
+                ) : (
+                    <>
+                        <HeroVisual isExiting={isReadyToAnimate} />
 
-                <DeferredMount>
-                    <ExpertiseSection />
-                    <AboutSection />
-                    <MetricCTAHijack />
-                    <SocialCorner className="fixed bottom-12 right-12 z-[30]" />
-                </DeferredMount>
+                        <DeferredMount>
+                            <ExpertiseSection />
+                            <AboutSection />
+                            <MetricCTAHijack />
+                            <SocialCorner className="fixed bottom-12 right-12 z-[30]" />
+                        </DeferredMount>
+                    </>
+                )}
             </motion.main>
         </>
     );

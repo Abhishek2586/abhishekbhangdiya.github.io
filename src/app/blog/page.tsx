@@ -136,17 +136,17 @@ function BlogContent() {
     return (
         <main className="min-h-screen bg-background selection:bg-primary/30">
             {/* STICKY PARALLAX WRAPPER */}
-            <div className="relative z-10 w-full pt-[25vh]">
+            <div className="relative z-10 w-full pt-28 sm:pt-[25vh]">
                 
                 {/* 1. STICKY HEADER (Sits in background, gets covered by BentoHero, then re-emerges at the bottom to replace DOCS & Blueprints) */}
-                <header className="sticky top-[25vh] z-0 pb-12 flex flex-col items-center justify-center pointer-events-auto h-auto">
+                <header className="relative z-0 pb-8 sm:sticky sm:top-[25vh] sm:pb-12 flex flex-col items-center justify-center pointer-events-auto h-auto">
                     <div className="relative z-10 max-w-5xl mx-auto text-center px-4">
                         <motion.h1
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.8, type: "spring", stiffness: 400, damping: 20 }}
-                            className="text-4xl md:text-6xl lg:text-[5.5rem] font-black text-foreground leading-tight tracking-[-0.04em] uppercase whitespace-nowrap cursor-pointer group"
+                            className="text-[clamp(2rem,9vw,2.35rem)] sm:text-4xl md:text-6xl lg:text-[5.5rem] font-black text-foreground leading-tight tracking-[-0.04em] uppercase sm:whitespace-nowrap cursor-pointer group"
                         >
                             <span className="relative inline-block">
                                 <span>FEATURE &</span>{' '}
@@ -170,7 +170,7 @@ function BlogContent() {
                 </header>
 
                 {/* 2. BENTO HERO (Scrolls over the sticky header) */}
-                <div className="relative z-10 pb-32">
+                <div className="relative z-10 pb-16 sm:pb-32">
                     <DeferredMount>
                         <BentoHero isLowPowerMode={isLowPowerMode} />
                     </DeferredMount>
@@ -181,11 +181,11 @@ function BlogContent() {
                     After BentoHero scrolls past, this spacer keeps the wrapper alive just enough 
                     to reveal the title before the Filters section smoothly picks it up.
                 */}
-                <div className="relative z-10 h-[20vh] pointer-events-none" />
+                <div className="relative z-10 hidden h-[20vh] pointer-events-none sm:block" />
             </div>
 
             {/* SECTION 2: Blog Cards Content */}
-            <div className="relative z-20 pt-12 pb-24 px-6 md:px-12 lg:px-24 bg-gradient-to-b from-background via-background/80 to-background dark:from-black dark:via-black dark:to-black">
+            <div className="relative z-20 pt-8 sm:pt-12 pb-24 px-4 sm:px-6 md:px-12 lg:px-24 bg-gradient-to-b from-background via-background/80 to-background dark:from-black dark:via-black dark:to-black">
                 {/* Background Effects */}
                 {!isLowPowerMode && (
                     <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
@@ -208,7 +208,7 @@ function BlogContent() {
                                         key={cat}
                                         onClick={() => setSelectedCategory(cat)}
                                         className={cn(
-                                            "group relative py-2 text-[15px] font-bold uppercase tracking-[0.2em] transition-all duration-500 flex items-start",
+                                            "group relative min-h-11 py-2 text-[13px] sm:text-[15px] font-bold uppercase tracking-[0.16em] sm:tracking-[0.2em] transition-all duration-500 flex items-center",
                                             selectedCategory === cat
                                                 ? "text-primary opacity-100"
                                                 : "text-muted-foreground/40 hover:text-foreground hover:opacity-100"
