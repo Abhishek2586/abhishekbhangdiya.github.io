@@ -7,7 +7,6 @@ import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useIsMobile } from "@/hooks/useIsMobile";
 
 import { Sparkles, Mail, ArrowRight, ArrowDown } from 'lucide-react';
 import { LoadingScreen } from '@/components/layout';
@@ -35,7 +34,6 @@ import { HeroVisual } from "@/components/sections/HeroVisual";
 import StatsSection from "@/components/sections/StatsSection";
 import CTASection from "@/components/sections/CTASection";
 import { usePreloadState } from "@/components/ui/arc-preloader-hero";
-import { MobileHomeExperience } from "@/components/sections/MobileHomeExperience";
 
 
 // ─── Helpers (Keeping Original Design) ───────────────────────────────────────
@@ -68,7 +66,6 @@ const MetricCTAHijack = () => {
 
 export default function HomePage() {
     const { phase } = usePreloadState();
-    const isMobile = useIsMobile();
     const [isLoading, setIsLoading] = useState(true);
     const [isInitialLoadingExit, setIsInitialLoadingExit] = useState(false);
     const [skipAnimation, setSkipAnimation] = useState(false);
@@ -132,20 +129,14 @@ export default function HomePage() {
                 }}
                 className="relative overflow-x-clip will-change-transform will-change-opacity"
             >
-                {isMobile ? (
-                    <MobileHomeExperience />
-                ) : (
-                    <>
-                        <HeroVisual isExiting={isReadyToAnimate} />
+                <HeroVisual isExiting={isReadyToAnimate} />
 
-                        <DeferredMount>
-                            <ExpertiseSection />
-                            <AboutSection />
-                            <MetricCTAHijack />
-                            <SocialCorner className="fixed bottom-12 right-12 z-[30]" />
-                        </DeferredMount>
-                    </>
-                )}
+                <DeferredMount>
+                    <ExpertiseSection />
+                    <AboutSection />
+                    <MetricCTAHijack />
+                    <SocialCorner className="fixed bottom-12 right-12 z-[30]" />
+                </DeferredMount>
             </motion.main>
         </>
     );

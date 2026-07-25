@@ -121,13 +121,13 @@ export const IdentitySequence = ({ scrollYProgress, isVisible }: IdentitySequenc
             {/* Phase 0: The Lead-in UI (Visible before card scales) */}
             <motion.div
                 style={{ opacity: phase0Opacity }}
-                className="absolute inset-0 z-0 flex flex-col items-center justify-center pointer-events-none -translate-y-12"
+                className="absolute inset-0 z-0 flex flex-col items-center justify-center pointer-events-none -translate-y-8 md:-translate-y-12"
             >
                 {/* Center Unified Action - Magnetic Group */}
-                <div className="mb-16 pointer-events-auto">
+                <div className="mb-10 pointer-events-auto md:mb-16">
                     <MagneticEffect>
                         <div className="group flex items-center gap-2 cursor-pointer">
-                            <div className="relative px-10 py-5 rounded-full bg-black dark:bg-white group-hover:bg-[#c1e44a] dark:group-hover:bg-[#c1e44a] overflow-hidden transition-all duration-500 shadow-lg group-hover:shadow-[0_0_30px_rgba(193,228,74,0.3)]">
+                            <div className="relative rounded-full bg-black px-7 py-4 shadow-lg transition-all duration-500 group-hover:bg-[#c1e44a] group-hover:shadow-[0_0_30px_rgba(193,228,74,0.3)] dark:bg-white dark:group-hover:bg-[#c1e44a] md:px-10 md:py-5">
                                 <div className="relative z-10 h-7 overflow-hidden">
                                     <div className="flex flex-col transition-transform duration-500 ease-out group-hover:-translate-y-1/2">
                                         <span className="text-white dark:text-black group-hover:text-black font-bold text-xl leading-7 transition-colors duration-500">
@@ -140,7 +140,7 @@ export const IdentitySequence = ({ scrollYProgress, isVisible }: IdentitySequenc
                                 </div>
                             </div>
 
-                            <div className="relative w-16 h-16 rounded-full bg-black dark:bg-white group-hover:bg-[#c1e44a] dark:group-hover:bg-[#c1e44a] overflow-hidden flex items-center justify-center transition-all duration-500 shadow-lg">
+                            <div className="relative flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-black shadow-lg transition-all duration-500 group-hover:bg-[#c1e44a] dark:bg-white dark:group-hover:bg-[#c1e44a] md:h-16 md:w-16">
                                 <div className="relative z-10 h-8 overflow-hidden">
                                     <div className="flex flex-col transition-transform duration-500 ease-out group-hover:-translate-y-1/2">
                                         <ArrowUpRight className="w-8 h-8 text-white dark:text-black group-hover:text-black transition-colors duration-500" />
@@ -153,8 +153,8 @@ export const IdentitySequence = ({ scrollYProgress, isVisible }: IdentitySequenc
                 </div>
 
                 {/* Unified Bottom Labels Layer */}
-                <div className="w-full max-w-[1200px] flex items-center justify-between px-12">
-                    <div className="flex items-center gap-3 text-zinc-500 dark:text-white/60 text-sm font-medium tracking-tight">
+                <div className="flex w-full max-w-[1200px] items-center justify-between gap-4 px-5 md:px-12">
+                    <div className="flex min-w-0 items-center gap-2 text-[11px] font-medium tracking-tight text-zinc-500 dark:text-white/60 md:gap-3 md:text-sm">
                         <motion.span
                             animate={{ y: [0, 5, 0] }}
                             transition={{ duration: 1.5, repeat: Infinity }}
@@ -165,7 +165,7 @@ export const IdentitySequence = ({ scrollYProgress, isVisible }: IdentitySequenc
                         <span>{t("leadIn.scroll")}</span>
                     </div>
 
-                    <div className="text-zinc-500 dark:text-white/60 text-sm font-medium tracking-tight">
+                    <div className="shrink-0 text-[11px] font-medium tracking-tight text-zinc-500 dark:text-white/60 md:text-sm">
                         {t("leadIn.shortStory")}
                     </div>
                 </div>
@@ -271,7 +271,7 @@ export const IdentitySequence = ({ scrollYProgress, isVisible }: IdentitySequenc
                     {/* Phase 3: Final Layout Text */}
                     <motion.div
                         style={{ opacity: textOpacity }}
-                        className="w-full max-w-[1700px] mx-auto px-8 md:px-16 lg:px-24 pt-24 pb-8 md:pt-32 md:pb-12 flex-shrink-0"
+                        className="w-full max-w-[1700px] mx-auto px-5 md:px-16 lg:px-24 pt-20 pb-8 md:pt-32 md:pb-12 flex-shrink-0"
                     >
                         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-16 items-start">
                             {/* Header Left */}
@@ -299,7 +299,7 @@ export const IdentitySequence = ({ scrollYProgress, isVisible }: IdentitySequenc
                         style={{ opacity: textOpacity }}
                         className="w-full max-w-[1700px] mx-auto py-20 flex flex-col gap-8 flex-shrink-0"
                     >
-                        <div className="px-8 md:px-16 lg:px-24 mb-6">
+                        <div className="px-5 md:px-16 lg:px-24 mb-6">
                             <h4 className="text-lg md:text-xl uppercase tracking-[0.15em] font-bold text-zinc-500 dark:text-zinc-400">
                                 Tech Stack & Ecosystem
                             </h4>

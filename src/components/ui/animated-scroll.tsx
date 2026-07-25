@@ -87,7 +87,7 @@ export default function ScrollAdventure() {
     const enterBorderRadius = useTransform(enterProgress, [0, 1], ["40px", "0px"]);
 
     return (
-        <div ref={containerRef} className="relative h-[800vh] w-full pointer-events-none">
+        <div ref={containerRef} className="relative h-[520vh] w-full pointer-events-none md:h-[800vh]">
             <motion.div
                 style={{ scale: enterScale, opacity: enterOpacity, borderRadius: enterBorderRadius }}
                 className="sticky top-0 h-screen w-full overflow-hidden bg-background dark:bg-black pointer-events-auto origin-center"
@@ -165,12 +165,15 @@ function PageSlide({ page, isActive, scrollProgress, index }: { page: any, isAct
     return (
         <motion.div style={{ zIndex }} className="absolute inset-0 flex items-center justify-center pointer-events-none p-4 md:p-8 lg:p-12">
             {/* Unified Card Container */}
-            <div className="relative w-full h-full max-w-[1600px] flex pointer-events-auto">
+            <div className="relative flex h-full w-full max-w-[1600px] flex-col pointer-events-auto md:flex-row">
 
                 {/* LEFT HALF OF THE SPLIT CARD */}
                 <motion.div
                     style={{ y: leftY }}
-                    className="relative w-1/2 h-full bg-background dark:bg-black z-10 rounded-l-3xl overflow-hidden"
+                    className={cn(
+                        "relative w-full bg-background dark:bg-black z-10 overflow-hidden rounded-t-3xl md:h-full md:w-1/2 md:rounded-l-3xl md:rounded-tr-none",
+                        leftHasVisual ? "h-[38%]" : "h-[62%]"
+                    )}
                 >
                     <div className="w-full h-full relative overflow-hidden">
                         {page.leftComponent ? (
@@ -178,7 +181,7 @@ function PageSlide({ page, isActive, scrollProgress, index }: { page: any, isAct
                         ) : page.leftBgImage ? (
                             <BlendedVisual src={page.leftBgImage} side="left" />
                         ) : (
-                            <div className="w-full h-full flex items-center justify-start p-8 md:p-16 lg:p-24 relative group">
+                            <div className="w-full h-full flex items-center justify-start p-5 sm:p-8 md:p-16 lg:p-24 relative group">
                                 <motion.div
                                     className={cn("absolute inset-0 z-0", page.leftContent?.hoverColor || "bg-primary/5")}
                                     initial={{ height: 0 }}
@@ -194,7 +197,10 @@ function PageSlide({ page, isActive, scrollProgress, index }: { page: any, isAct
                 {/* RIGHT HALF OF THE SPLIT CARD */}
                 <motion.div
                     style={{ y: rightY }}
-                    className="relative w-1/2 h-full bg-background dark:bg-black z-10 rounded-r-3xl overflow-hidden"
+                    className={cn(
+                        "relative w-full bg-background dark:bg-black z-10 overflow-hidden rounded-b-3xl md:h-full md:w-1/2 md:rounded-r-3xl md:rounded-bl-none",
+                        rightHasVisual ? "h-[38%]" : "h-[62%]"
+                    )}
                 >
                     <div className="w-full h-full relative overflow-hidden">
                         {page.rightComponent ? (
@@ -202,7 +208,7 @@ function PageSlide({ page, isActive, scrollProgress, index }: { page: any, isAct
                         ) : page.rightBgImage ? (
                             <BlendedVisual src={page.rightBgImage} side="right" />
                         ) : (
-                            <div className="w-full h-full flex items-center justify-start p-8 md:p-16 lg:p-24 relative group">
+                            <div className="w-full h-full flex items-center justify-start p-5 sm:p-8 md:p-16 lg:p-24 relative group">
                                 <motion.div
                                     className={cn("absolute inset-0 z-0", page.rightContent?.hoverColor || "bg-primary/5")}
                                     initial={{ height: 0 }}
@@ -270,7 +276,7 @@ function BlendedVisual({ src, component, side }: { src?: string, component?: Rea
                 <motion.div
                     className="absolute inset-0 flex items-center justify-center pointer-events-none"
                 >
-                    <div className="w-full h-full transform scale-[2.0]">
+                    <div className="w-full h-full transform scale-[1.15] md:scale-[2.0]">
                         {component}
                     </div>
                 </motion.div>
@@ -301,23 +307,23 @@ function BlendedVisual({ src, component, side }: { src?: string, component?: Rea
 
 function EditorialContent({ content, index }: { content: any, index: number }) {
     return (
-        <div className="flex flex-col items-start text-left space-y-12 max-w-2xl w-full relative z-10">
-            <div className="space-y-6">
-                <div className="flex items-center gap-6">
-                    <span className="text-[11px] font-mono font-black tracking-[0.5em] text-primary uppercase opacity-60">
+        <div className="relative z-10 flex w-full max-w-2xl flex-col items-start space-y-4 text-left md:space-y-12">
+            <div className="space-y-3 md:space-y-6">
+                <div className="flex items-center gap-3 md:gap-6">
+                    <span className="text-[9px] font-mono font-black tracking-[0.32em] text-primary uppercase opacity-60 md:text-[11px] md:tracking-[0.5em]">
                         FEATURE — 0{index + 1}
                     </span>
                     <div className="h-[1px] w-12 bg-primary/20" />
                 </div>
-                <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold uppercase tracking-tighter leading-tight text-foreground font-sans transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:translate-x-6 hover:text-foreground/50 pointer-events-auto cursor-default origin-left">
+                <h2 className="text-[clamp(1.8rem,9vw,2.35rem)] md:text-5xl lg:text-6xl font-bold uppercase tracking-tighter leading-[0.95] text-foreground font-sans transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] md:hover:translate-x-6 md:hover:text-foreground/50 pointer-events-auto cursor-default origin-left">
                     {content.heading}
                 </h2>
-                <p className="text-xl md:text-2xl text-muted-foreground font-medium leading-tight max-w-lg">
+                <p className="max-w-lg text-[13px] font-medium leading-relaxed text-muted-foreground sm:text-[15px] md:text-2xl md:leading-tight">
                     {content.description}
                 </p>
             </div>
             {content.skills && (
-                <div className="flex flex-wrap gap-4 pt-6">
+                <div className="flex flex-wrap gap-2 pt-2 md:gap-4 md:pt-6">
                     {content.skills.map((skill: string, idx: number) => (
                         <MagneticTag key={skill} text={skill} index={idx} />
                     ))}
@@ -364,7 +370,7 @@ function MagneticTag({ text, index }: { text: string, index: number }) {
         >
             <motion.div
                 style={{ x: springX, y: springY }}
-                className="group/badge relative overflow-hidden text-[10px] md:text-[11px] font-extrabold uppercase tracking-widest text-black dark:text-white border border-foreground/10 px-8 py-4 rounded-xl bg-foreground/[0.02] backdrop-blur-xl hover:border-transparent transition-colors duration-300"
+                className="group/badge relative overflow-hidden rounded-lg border border-foreground/10 bg-foreground/[0.02] px-3 py-2 text-[8px] font-extrabold uppercase tracking-[0.12em] text-black backdrop-blur-xl transition-colors duration-300 hover:border-transparent dark:text-white md:rounded-xl md:px-8 md:py-4 md:text-[11px] md:tracking-widest"
             >
                 <div className={cn("absolute inset-0 translate-y-[101%] group-hover/badge:translate-y-0 transition-transform duration-300 ease-out z-0", color.main)} />
                 <span className={cn("relative z-10 transition-colors duration-300", color.textHover)}>{text}</span>
@@ -372,4 +378,3 @@ function MagneticTag({ text, index }: { text: string, index: number }) {
         </div>
     );
 }
-

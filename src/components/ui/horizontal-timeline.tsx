@@ -7,6 +7,7 @@ import {
   useMotionValueEvent,
 } from "framer-motion";
 import React, { useEffect, useRef, useState } from "react";
+import { useIsMobile } from "@/hooks/useIsMobile";
 
 export interface TimelineEntry {
   title: string;
@@ -16,6 +17,7 @@ export interface TimelineEntry {
 }
 
 export const HorizontalTimeline = ({ data }: { data: TimelineEntry[] }) => {
+  const isMobile = useIsMobile();
   const containerRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -87,6 +89,54 @@ export const HorizontalTimeline = ({ data }: { data: TimelineEntry[] }) => {
 
   const opacityTransform = useTransform(scrollYProgress, [0, 0.05], [0, 1]);
   const progressWidth = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
+
+  if (isMobile) {
+    return (
+      <section className="relative w-full bg-background px-5 py-20">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+        >
+          <p className="mb-3 font-mono text-[10px] font-black uppercase tracking-[0.24em] text-primary">
+            Career timeline
+          </p>
+          <h2 className="max-w-xs text-[2.7rem] font-black leading-[0.92] tracking-[-0.055em] text-foreground">
+            Professional Journey
+          </h2>
+          <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">
+            A timeline of roles, responsibilities, and professional growth across various organizations.
+          </p>
+        </motion.div>
+
+        <div className="relative mt-12 space-y-10 before:absolute before:bottom-8 before:left-[7px] before:top-2 before:w-px before:bg-gradient-to-b before:from-primary before:via-border before:to-transparent">
+          {data.map((item, index) => (
+            <motion.article
+              key={`${item.title}-${index}`}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.55, delay: Math.min(index * 0.05, 0.2) }}
+              className="relative pl-9"
+            >
+              <span className="absolute left-0 top-2 flex h-[15px] w-[15px] rounded-full border-4 border-background bg-primary shadow-[0_0_0_1px_hsl(var(--border))]" />
+              {item.period && (
+                <p className="mb-3 font-mono text-[10px] font-black uppercase tracking-[0.18em] text-primary">
+                  {item.period}
+                </p>
+              )}
+              <h3 className="mb-4 text-lg font-black leading-tight text-foreground">
+                {item.title}
+              </h3>
+              <div className="min-w-0 [&>*]:max-w-full">
+                {item.content}
+              </div>
+            </motion.article>
+          ))}
+        </div>
+      </section>
+    );
+  }
 
   return (
     <div

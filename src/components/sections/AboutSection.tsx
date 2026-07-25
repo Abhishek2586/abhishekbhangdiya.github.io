@@ -519,7 +519,7 @@ const ScrollHijackSection = () => {
     const exitBorderRadius = useTransform(exitProgress, [0, 1], ["0px", "40px"]);
 
     return (
-        <div ref={sectionRef} className="relative h-[600vh]">
+        <div ref={sectionRef} className="relative h-[460vh] md:h-[600vh]">
             <div className="sticky top-0 h-screen w-full overflow-hidden z-10">
                 <motion.div
                     style={{ scale: exitScale, opacity: exitOpacity, borderRadius: exitBorderRadius }}
@@ -601,7 +601,7 @@ export default function AboutSection() {
                     <ScrollAdventure />
                     <ArgentLoopInfiniteSlider />
                     {/* Seamless solid background section overlapping the slider's dead space */}
-                    <div className="-mt-[50vh] flex flex-col items-center w-full bg-background relative z-20 pt-32 pb-32">
+                    <div className="-mt-[20vh] flex flex-col items-center w-full bg-background relative z-20 pt-20 pb-24 md:-mt-[50vh] md:pt-32 md:pb-32">
                         <motion.div
                             initial={{ opacity: 0, scale: 0.98, filter: "blur(10px)" }}
                             whileInView={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
@@ -631,7 +631,7 @@ export default function AboutSection() {
                                             </div>
                                         </Link>
                                     ) : (
-                                        <div className="flex flex-col gap-4 w-[320px] md:w-[400px] border border-neutral-200 dark:border-neutral-800 p-6 rounded-2xl bg-white/80 dark:bg-neutral-950/80 backdrop-blur-md shadow-xl mt-4">
+                                        <div className="flex w-full max-w-[340px] flex-col gap-4 rounded-2xl border border-neutral-200 bg-white/80 p-5 shadow-xl backdrop-blur-md dark:border-neutral-800 dark:bg-neutral-950/80 md:w-[400px] md:max-w-none md:p-6">
                                             <div className="flex flex-col gap-2">
                                                 <div className="flex flex-row items-center justify-between">
                                                     <h4 className="text-lg font-bold text-neutral-900 dark:text-white leading-tight">
@@ -654,7 +654,7 @@ export default function AboutSection() {
                                                         className="h-full w-full object-contain p-2 opacity-95 transition-all duration-500 group-hover/card:scale-[1.02] group-hover/card:opacity-100"
                                                     />
                                                     {member.social?.website && (
-                                                        <div className="absolute inset-0 flex items-center justify-center bg-black/55 opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover/card:opacity-100">
+                                                        <div className="absolute inset-0 flex items-center justify-center bg-black/55 opacity-100 backdrop-blur-sm transition-opacity duration-300 md:opacity-0 md:group-hover/card:opacity-100">
                                                             <Link href={member.social.website} target="_blank" className="rounded-full bg-white px-5 py-2.5 text-xs font-bold text-black transition-transform hover:scale-105">
                                                                 View Details
                                                             </Link>

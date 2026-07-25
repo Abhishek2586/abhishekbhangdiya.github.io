@@ -97,7 +97,7 @@ export function ArgentLoopInfiniteSlider() {
   const imageY = useTransform(smoothProgress, [0, 1], ["-12%", "12%"]);
 
   return (
-    <div ref={containerRef} className="relative h-[500vh]">
+    <div ref={containerRef} className="relative h-[420vh] md:h-[500vh]">
       <style>{`
         .argent-slider-wrapper {
             position: sticky;
@@ -278,6 +278,56 @@ export function ArgentLoopInfiniteSlider() {
             left: 0;
             height: 100%;
             will-change: width;
+        }
+
+        @media (max-width: 767px) {
+          .minimap-bar-outer {
+            width: calc(100vw - 2rem);
+            height: 250px;
+            border-radius: 1.5rem;
+            background: #080a0d !important;
+          }
+          .minimap-img-preview {
+            inset: 0;
+            transform: none;
+            width: 100%;
+            height: 100%;
+            opacity: 0.5;
+          }
+          .minimap-img-preview::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.12), rgba(0,0,0,0.82));
+          }
+          .minimap-info-list {
+            z-index: 20;
+          }
+          .minimap-item-info {
+            padding: 1.25rem;
+            color: white !important;
+            text-shadow: 0 2px 18px rgba(0,0,0,0.75);
+          }
+          .minimap-item-info-row h4 {
+            max-width: 72%;
+            font-size: 1.45rem;
+          }
+          .minimap-item-info-row:nth-child(2) p,
+          .minimap-item-info-row:nth-child(3) p {
+            color: rgba(255,255,255,0.7);
+          }
+          .minimap-item-info-row:nth-child(3) p {
+            max-width: 72%;
+            font-size: 10px;
+          }
+          .slide-overlay {
+            bottom: 1.5rem;
+            left: 1.25rem;
+            gap: 0.75rem;
+          }
+          .slide-line {
+            width: 72px;
+          }
         }
       `}</style>
       

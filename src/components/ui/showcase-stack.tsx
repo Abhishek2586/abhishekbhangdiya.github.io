@@ -24,7 +24,7 @@ const StackCard = ({ children, index, totalCards, scrollProgress }: {
   return (
     <div
       ref={container}
-      className="h-screen flex items-center justify-center sticky top-0"
+      className="flex h-auto items-center justify-center md:sticky md:top-0 md:h-screen"
       style={{ zIndex: index + 1 }}
     >
       <motion.div

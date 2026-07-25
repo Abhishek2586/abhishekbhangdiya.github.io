@@ -7,6 +7,7 @@ import { Book } from "@/components/ui/book";
 import { portfolioData } from "@/data/portfolio";
 import Link from "next/link";
 import { ArrowUpRight, BookOpen, ChevronLeft, ChevronRight } from "lucide-react";
+import { useIsMobile } from "@/hooks/useIsMobile";
 
 const CATEGORY_COLORS: Record<string, string> = {
     'applied-ai': '#9D2127', // Deep Red
@@ -16,13 +17,14 @@ const CATEGORY_COLORS: Record<string, string> = {
 
 
 export default function StatsSection({ scrollYProgress, showOnly }: { scrollYProgress?: any, showOnly?: 'top' | 'bottom' }) {
+    const isMobile = useIsMobile();
     const [images, setImages] = useState<any[]>([]);
     const [loading, setLoading] = useState(true);
     const [currentIndex, setCurrentIndex] = useState(0);
     const [direction, setDirection] = useState(0);
 
     const blogs = portfolioData.blogs.slice(0, 6);
-    const visibleCount = 3;
+    const visibleCount = isMobile ? 1 : 3;
 
     useEffect(() => {
         const galleryImages = [
@@ -158,7 +160,7 @@ export default function StatsSection({ scrollYProgress, showOnly }: { scrollYPro
                         </div>
 
                         <div className="overflow-visible w-full lg:max-w-[1400px] mx-auto px-4 md:px-12">
-                            <div className="flex gap-8 md:gap-24 justify-center pt-12 pb-32 min-h-[600px] items-start relative">
+                            <div className="flex min-h-[540px] items-start justify-center gap-8 pb-20 pt-12 md:min-h-[600px] md:gap-24 md:pb-32">
                                 <AnimatePresence mode="popLayout" initial={false}>
                                     {getVisibleBlogs().map((blog, index) => (
                                         <motion.div
@@ -196,7 +198,7 @@ export default function StatsSection({ scrollYProgress, showOnly }: { scrollYPro
                                                     width={{ sm: 160, md: 220, lg: 260 }}
                                                 />
 
-                                                <div className="mt-8 space-y-3 opacity-0 group-hover/book:opacity-100 transition-all duration-500 translate-y-4 group-hover/book:translate-y-0">
+                                                <div className="mt-8 space-y-3 opacity-100 transition-all duration-500 translate-y-0 md:opacity-0 md:translate-y-4 md:group-hover/book:opacity-100 md:group-hover/book:translate-y-0">
                                                     <div className="flex items-center gap-2">
                                                         <span className="text-[10px] font-black uppercase tracking-[0.2em] px-2 py-0.5 rounded bg-muted/20 border border-border/50 text-foreground/60">
                                                             {blog.category.replace(/-/g, ' ')}
